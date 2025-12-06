@@ -182,8 +182,8 @@ body{
 
 /* device mockup */
 .device-mockup{
-  width:340px;
-  height:600px;
+  width:420px;
+  height:720px;
   border-radius:40px;
   background:linear-gradient(135deg, rgba(0,168,150,0.1) 0%, rgba(255,107,157,0.05) 100%);
   box-shadow:
@@ -205,13 +205,16 @@ body{
   height:100%;
   overflow:hidden;
   border-radius:30px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(255,255,255,0.95);
 }
 .device-mockup .screen img{
   width:100%;
   height:100%;
-  object-fit:cover;
+  object-fit:contain;
   display:block;
-  border-radius:30px;
 }
 .device-mockup .glow{
   position:absolute;
@@ -629,7 +632,7 @@ body{
 /* responsive */
 @media (max-width:980px){
   .hero-grid{grid-template-columns:1fr}
-  .device-mockup{width:260px;height:460px;margin:0 auto}
+  .device-mockup{width:320px;height:550px;margin:0 auto}
   .impact-grid{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:1fr}
   .news-grid{grid-template-columns:1fr}
