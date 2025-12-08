@@ -5,19 +5,23 @@ document.addEventListener('DOMContentLoaded', ()=> {
 
   // nav toggle (mobile)
   const navToggle = document.getElementById('navToggle');
-  navToggle.addEventListener('click', ()=> {
-    const nav = document.querySelector('.nav');
-    const expanded = navToggle.getAttribute('aria-expanded') === 'true';
-    navToggle.setAttribute('aria-expanded', (!expanded).toString());
-    nav.style.display = expanded ? 'none' : 'flex';
-  });
+  if(navToggle) {
+    navToggle.addEventListener('click', ()=> {
+      const nav = document.querySelector('.nav');
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', (!expanded).toString());
+      nav.style.display = expanded ? 'none' : 'flex';
+    });
+  }
 
   // Mock links - replace hrefs in HTML with real links
   const apkLink = document.getElementById('apkLink');
-  apkLink.addEventListener('click', (e) => {
-    e.preventDefault();
-    alert('Remplacez ce lien par l'URL réelle de votre APK ou du stockage (ex: Google Drive, Firebase Storage).');
-  });
+  if(apkLink) {
+    apkLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      alert('Remplacez ce lien par l'URL réelle de votre APK ou du stockage (ex: Google Drive, Firebase Storage).');
+    });
+  }
 
   // contact form - mock submit
   const contactForm = document.getElementById('contactForm');
@@ -43,4 +47,25 @@ document.addEventListener('DOMContentLoaded', ()=> {
   document.body.addEventListener('keyup', (e) => {
     if(e.key === 'Tab') document.body.classList.add('show-focus');
   });
+
+  // Make news cards clickable
+  const newsCards = document.querySelectorAll('.news-card');
+  
+  newsCards.forEach((card) => {
+    card.style.cursor = 'pointer';
+    
+    // When clicking on the card (but not on a link), open the article link
+    card.addEventListener('click', (e) => {
+      // If clicking directly on a link, let it work normally
+      if(e.target.tagName === 'A') return;
+      
+      // Find the article link and click it
+      const newsLink = card.querySelector('.news-link');
+      if(newsLink && newsLink.href) {
+        window.open(newsLink.href, '_blank');
+      }
+    });
+  });
+  
+  console.log('✅ Script chargé. ' + newsCards.length + ' articles trouvés');
 });
